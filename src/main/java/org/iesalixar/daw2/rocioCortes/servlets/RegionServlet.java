@@ -29,17 +29,14 @@ public class RegionServlet extends HttpServlet {
         }
     }
     /**
-     * Maneja las solicitudes GET al servlet. Según el parámetro "action", decide
-     qué método invocar.
+     * Maneja las solicitudes GET al servlet. Según el parámetro "action", decide qué método invocar.
      * @param request Solicitud HTTP.
      * @param response Respuesta HTTP.
      * @throws ServletException en caso de errores en el servlet.
      * @throws IOException en caso de errores de E/S.
      */
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse
-            response)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String action = request.getParameter("action");
         response.setContentType("text/html;charset=UTF-8");
         response.setCharacterEncoding("UTF-8");
@@ -118,11 +115,8 @@ public class RegionServlet extends HttpServlet {
      * @throws ServletException en caso de error en el servlet.
      * @throws IOException en caso de error de E/S.
      */
-    private void showNewForm(HttpServletRequest request, HttpServletResponse
-            response)
-            throws ServletException, IOException {
-        request.getRequestDispatcher("region-form.jsp").forward(request,
-                response); // Redirige a la vista para nueva región
+    private void showNewForm(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.getRequestDispatcher("region-form.jsp").forward(request, response); // Redirige a la vista para nueva región
     }
     /**
      * Muestra el formulario para editar una región existente.
@@ -132,14 +126,11 @@ public class RegionServlet extends HttpServlet {
      * @throws ServletException en caso de error en el servlet.
      * @throws IOException en caso de error de E/S.
      */
-    private void showEditForm(HttpServletRequest request, HttpServletResponse
-            response)
-            throws SQLException, ServletException, IOException {
+    private void showEditForm(HttpServletRequest request, HttpServletResponse response) throws SQLException, ServletException, IOException {
         int id = Integer.parseInt(request.getParameter("id"));
         Region existingRegion = regionDAO.getRegionById(id); // Obtener región por ID desde el DAO
         request.setAttribute("region", existingRegion); // Pasar la región a la vista
-        request.getRequestDispatcher("region-form.jsp").forward(request,
-                response); // Redirigir a la vista para editar
+        request.getRequestDispatcher("region-form.jsp").forward(request, response); // Redirigir a la vista para editar
     }
     /**
      * Inserta una nueva región en la base de datos después de realizar
@@ -179,7 +170,7 @@ public class RegionServlet extends HttpServlet {
         } catch (SQLException e) {
             if (e.getSQLState().equals("23505")) { // Código SQL para unique constraint violation
                 request.setAttribute("errorMessage", "El código de la región  debe ser único.");
-                        request.getRequestDispatcher("regionform.jsp").forward(request, response);
+                        request.getRequestDispatcher("region-form.jsp").forward(request, response);
             } else {
                 throw e;
             }
@@ -200,9 +191,7 @@ public class RegionServlet extends HttpServlet {
      * @throws ServletException si ocurre un error en el procesamiento del
     servlet.
      */
-    private void updateRegion(HttpServletRequest request, HttpServletResponse
-            response)
-            throws SQLException, IOException, ServletException {
+    private void updateRegion(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException, ServletException {
         int id = Integer.parseInt(request.getParameter("id"));
         String code = request.getParameter("code").trim().toUpperCase(); // Convertir a mayúsculas
         String name = request.getParameter("name").trim();
@@ -226,7 +215,7 @@ public class RegionServlet extends HttpServlet {
         } catch (SQLException e) {
             if (e.getSQLState().equals("23505")) { // Código SQL para unique constraint violation
                 request.setAttribute("errorMessage", "El código de la región debe ser único.");
-                        request.getRequestDispatcher("regionform.jsp").forward(request, response);
+                        request.getRequestDispatcher("region-form.jsp").forward(request, response);
             } else {
                 throw e;
             }

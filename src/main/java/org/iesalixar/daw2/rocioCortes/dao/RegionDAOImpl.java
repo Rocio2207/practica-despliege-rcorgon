@@ -46,8 +46,7 @@ public class RegionDAOImpl implements RegionDAO {
     public void updateRegion(Region region) throws SQLException {
         String query = "UPDATE regions SET code = ?, name = ? WHERE id = ?";
         try (Connection connection = DatabaseConnectionManager.getConnection();
-             PreparedStatement preparedStatement =
-                     connection.prepareStatement(query)) {
+             PreparedStatement preparedStatement = connection.prepareStatement(query)) {
             preparedStatement.setString(1, region.getCode());
             preparedStatement.setString(2, region.getName());
             preparedStatement.setInt(3, region.getId());
@@ -81,8 +80,7 @@ public class RegionDAOImpl implements RegionDAO {
         String query = "SELECT * FROM regions WHERE id = ?";
         Region region = null;
         try (Connection connection = DatabaseConnectionManager.getConnection();
-             PreparedStatement preparedStatement =
-                     connection.prepareStatement(query)) {
+             PreparedStatement preparedStatement = connection.prepareStatement(query)) {
             preparedStatement.setInt(1, id);
             ResultSet resultSet = preparedStatement.executeQuery();
             if (resultSet.next()) {
